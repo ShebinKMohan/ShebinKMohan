@@ -42,21 +42,6 @@ overlap, and sequences the merge instead of leaving you to untangle it.
 
 `TypeScript` · VS Code extension, published · 11,793 lines
 
-### [Manifold](https://www.shebinmohank.com/projects/manifold.html)
-
-A shared canvas where interior designers place products against a floor plan, with agents doing
-the catalogue matching and saying plainly where the catalogue has no answer. Built for a real
-client and self-hosted on infrastructure I run.
-
-`TypeScript` · `React` · `Bun` · `SQLite` · `WebSockets`
-
-### Hospital booking concierge
-
-A patient asks to move Tuesday's scan in their own words. One agent reads the request and drives
-the hospital's own booking API through fifteen tools, rather than walking them down a fixed
-script. Built end to end; the client did not take it to production.
-
-`Python` · `FastAPI` · `LangChain` · `DynamoDB` · retrieval over scheduling data
 
 ## What I work with
 
@@ -77,7 +62,6 @@ FastAPI service and the WebSocket video and control layer that connects a screen
 remote clinician.
 
 <p align="center">
-  <a href="https://www.shebinmohank.com">Portfolio</a> ·
   <a href="https://www.linkedin.com/in/shebin-mohan-k">LinkedIn</a> ·
   <a href="mailto:shebinofficial14@gmail.com">Email</a>
 </p>
