@@ -2,7 +2,6 @@
 
 <p align="center">
   <b>AI Engineer</b> · Bengaluru, India<br>
-  <a href="https://www.shebinmohank.com">shebinmohank.com</a>
 </p>
 
 <p align="center">
