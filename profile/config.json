@@ -1,0 +1,195 @@
+{
+  "username": "ShebinKMohan",
+  "name": "SHEBIN",
+  "fullName": "Shebin Mohan K",
+  "role": "AI Engineer",
+  "location": "Bengaluru, India",
+  "avatar": {
+    "file": "avatar.jpg",
+    "crop": {
+      "x": 0.2217,
+      "y": 0.0565,
+      "size": 0.5696
+    },
+    "grid": 56,
+    "tone": {
+      "contrast": 2,
+      "flatten": 1,
+      "gamma": 0.85,
+      "equalize": 0.2,
+      "sharpen": 0.4
+    }
+  },
+  "about": [
+    {
+      "message": "write the evaluation before the feature",
+      "date": "now"
+    },
+    {
+      "message": "ship CareFlow: bilingual AI clinic front door",
+      "date": "Sep 2026"
+    },
+    {
+      "message": "build TraceBisect: find where two runs diverge",
+      "date": "May 2026"
+    },
+    {
+      "message": "publish Grove to the VS Code Marketplace",
+      "date": "Mar 2026"
+    },
+    {
+      "message": "first commit on GitHub",
+      "date": "Apr 2023"
+    }
+  ],
+  "stack": [
+    {
+      "name": "Python",
+      "icon": "python"
+    },
+    {
+      "name": "TypeScript",
+      "icon": "typescript"
+    },
+    {
+      "name": "SQL",
+      "icon": "database"
+    },
+    {
+      "name": "FastAPI",
+      "icon": "fastapi"
+    },
+    {
+      "name": "Pydantic",
+      "icon": "pydantic"
+    },
+    {
+      "name": "LangGraph",
+      "icon": "langgraph"
+    },
+    {
+      "name": "LangChain",
+      "icon": "langchain"
+    },
+    {
+      "name": "MCP",
+      "icon": "modelcontextprotocol"
+    },
+    {
+      "name": "OpenAI",
+      "icon": "hexagon"
+    },
+    {
+      "name": "Gemini",
+      "icon": "googlegemini"
+    },
+    {
+      "name": "PostgreSQL",
+      "icon": "postgresql"
+    },
+    {
+      "name": "Redis",
+      "icon": "redis"
+    },
+    {
+      "name": "Pinecone",
+      "icon": "vectors"
+    },
+    {
+      "name": "Docker",
+      "icon": "docker"
+    },
+    {
+      "name": "GH Actions",
+      "icon": "githubactions"
+    },
+    {
+      "name": "pytest",
+      "icon": "pytest"
+    }
+  ],
+  "projects": [
+    {
+      "name": "TraceBisect",
+      "repo": "TraceBisect",
+      "url": "https://github.com/ShebinKMohan/TraceBisect",
+      "description": "Finds the first real divergence between two traces of the same program, then writes a pytest file that reproduces it.",
+      "language": "Python",
+      "tags": [
+        "cli",
+        "debugging",
+        "testing"
+      ],
+      "proof": "519 tests · CI on Python 3.10 to 3.13, Linux and macOS · 18,195 lines of source · MIT"
+    },
+    {
+      "name": "Grove",
+      "repo": "Grove",
+      "url": "https://github.com/ShebinKMohan/Grove",
+      "description": "Predicts where parallel coding agents are about to collide while they are still working, and sequences the merge.",
+      "language": "TypeScript",
+      "tags": [
+        "vscode",
+        "ai-agents",
+        "git"
+      ],
+      "proof": "[Published on the VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=ShebinMohanK.grove-pilot) · 11,793 lines · MIT"
+    },
+    {
+      "name": "CareFlow",
+      "repo": "careflow",
+      "url": "https://github.com/ShebinKMohan/careflow",
+      "description": "Bilingual AI clinic front door: English and Arabic intake, safety rules checked before the model, the nurse decides.",
+      "language": "Python",
+      "tags": [
+        "healthcare",
+        "langgraph",
+        "fastapi"
+      ],
+      "proof": "A plain-code rules engine checks facts before any model output · the nurse confirms every urgency · synthetic data only · [live demo](https://careflow-omega-seven.vercel.app)"
+    },
+    {
+      "name": "AI Workforce",
+      "repo": "ai-workforce",
+      "url": "https://github.com/ShebinKMohan/ai-workforce",
+      "description": "A local workspace that routes coding-agent work through department heads, workers and independent checks.",
+      "language": "TypeScript",
+      "tags": [
+        "ai-agents",
+        "mcp",
+        "orchestration"
+      ],
+      "proof": "Codex and Claude Code connect over MCP · a manually closed card never counts as verified work"
+    }
+  ],
+  "also": "Co-authored a conference abstract on a real-time clinical imaging system: I built the FastAPI service and the WebSocket video and control layer that connects a screening site to a remote clinician.",
+  "alsoLabel": "conference abstract",
+  "links": [
+    {
+      "label": "Website",
+      "url": "https://www.shebinmohank.com",
+      "icon": "globe"
+    },
+    {
+      "label": "GitHub",
+      "url": "https://github.com/ShebinKMohan",
+      "icon": "github"
+    },
+    {
+      "label": "LinkedIn",
+      "url": "https://www.linkedin.com/in/shebin-mohan-k",
+      "icon": "linkedin"
+    },
+    {
+      "label": "Email",
+      "url": "mailto:shebinofficial14@gmail.com",
+      "icon": "mail"
+    }
+  ],
+  "languages": {
+    "ignoreRepos": [
+      "ShebinKMohan"
+    ],
+    "ignore": []
+  }
+}
