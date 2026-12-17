@@ -22,6 +22,15 @@ const here = (p) => fileURLToPath(new URL(p, import.meta.url));
 const slug = (s) => String(s).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 const attr = (s) => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 
+/**
+ * The link buttons share one row: four at 23% of the width each, three at 32%, two at 48%.
+ * Each card keeps the 300-wide, 23% button's width per percent, so its text renders at the same size.
+ */
+export function linkLayout(n) {
+  const pct = Math.floor((98 - (n - 1)) / Math.max(1, n));
+  return { pct, w: Math.round((pct * 300) / 23) };
+}
+
 export async function buildCards({ cfg, data, sample, avatar }) {
   const cards = [
     { id: 'header', width: 100, fn: (c) => headerCard(c) },
@@ -36,9 +45,9 @@ export async function buildCards({ cfg, data, sample, avatar }) {
       fn: (c) => projectCard({ ...c, project }),
     })),
     ...(cfg.also ? [{ id: 'also', width: 100, fn: (c) => alsoCard(c) }] : []),
-    ...cfg.links.slice(0, 4).map((link) => ({
-      id: `link-${slug(link.label)}`, width: 23, group: 'links', href: link.url, link,
-      fn: (c) => linkCard({ ...c, link }),
+    ...cfg.links.slice(0, 4).map((link, _, shown) => ({
+      id: `link-${slug(link.label)}`, width: linkLayout(shown.length).pct, group: 'links', href: link.url, link,
+      fn: (c) => linkCard({ ...c, link, w: linkLayout(shown.length).w }),
     })),
     { id: 'footer', width: 100, fn: (c) => footerCard(c) },
   ];

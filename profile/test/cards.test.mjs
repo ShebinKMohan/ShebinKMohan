@@ -2,7 +2,9 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
-import { buildCards, readme } from '../render.mjs';
+import { buildCards, readme, linkLayout } from '../render.mjs';
+import { linkCard } from '../lib/cards/links.mjs';
+import { PALETTE } from '../lib/palette.mjs';
 import { avatarCells } from '../lib/cards/header.mjs';
 import { sampleData } from '../lib/sample.mjs';
 import { resolveIcon } from '../lib/icons.mjs';
@@ -11,6 +13,9 @@ import { plainLinks } from '../lib/text.mjs';
 
 const here = (p) => fileURLToPath(new URL(p, import.meta.url));
 const cfg = JSON.parse(await readFile(here('../config.json'), 'utf8'));
+// Header, about, stack, stats, languages, streak, projects heading and footer, then the rest.
+const LINKS = Math.min(cfg.links.length, 4);
+const CARDS = 8 + Math.min(cfg.projects.length, 4) + (cfg.also ? 1 : 0) + LINKS;
 const avatar = await avatarCells(here(`../${cfg.avatar.file}`), cfg.avatar.crop, cfg.avatar.grid, cfg.avatar.tone);
 
 /** Minimal XML well-formedness check: every tag closes in order, attributes are quoted. */
@@ -42,7 +47,7 @@ for (const [label, data, sample] of [['sample data', sampleData(cfg), true], ['e
 }, false]]) {
   test(`every card is a valid, self-contained SVG (${label})`, async () => {
     const cards = await buildCards({ cfg, data, sample, avatar });
-    assert.equal(cards.length, 17);
+    assert.equal(cards.length, CARDS);
     for (const c of cards) {
       for (const mode of ['light', 'dark']) {
         const svg = c.svg[mode];
@@ -62,14 +67,14 @@ test('README uses picture + prefers-color-scheme and alt text on every image', a
   const cards = await buildCards({ cfg, data, sample: true, avatar });
   const md = readme({ cards, cfg, data, sample: true });
   const imgs = md.match(/<img [^>]*>/g);
-  assert.equal(imgs.length, 17);
+  assert.equal(imgs.length, CARDS);
   assert.ok(imgs.every((i) => / alt="[^"]+"/.test(i)));
-  assert.equal(md.match(/prefers-color-scheme: dark/g).length, 17);
+  assert.equal(md.match(/prefers-color-scheme: dark/g).length, CARDS);
   const lines = md.split('\n').filter((l) => l.trim());
   assert.ok(lines.every((l) => l.startsWith('<!--') || l.startsWith('<p align="center">')),
     'every line is a row of cards, as in the reference: no plain text');
   assert.equal(md.match(/width="49%"/g).length, 6);
-  assert.equal(md.match(/width="23%"/g).length, 4);
+  assert.equal(md.match(new RegExp(`width="${linkLayout(LINKS).pct}%"`, "g")).length, LINKS);
   for (const pr of cfg.projects) assert.ok(md.includes(`<a href="${pr.url}">`), pr.name);
 });
 
@@ -100,4 +105,22 @@ test('the projects heading counts the cards against the real public repo total, 
   assert.ok(fake.includes(`${shown} projects`) && !fake.includes('public repos'), 'sample data shows no repo count');
   const few = { ...real, totals: { ...real.totals, repos: shown - 1 } };
   assert.ok((await heading(few, false)).includes(`${shown} projects`), 'never "4 of 3"');
+});
+
+test('the profile never links back to itself: a GitHub button on your GitHub profile goes nowhere new', () => {
+  const self = new RegExp(`^https?://(www\\.)?github\\.com/${cfg.username}/?$`, 'i');
+  for (const link of cfg.links) assert.ok(!self.test(link.url), `${link.label} points at this profile`);
+});
+
+test('link buttons fill one row at any count, and their text stays the same size', async () => {
+  for (const n of [1, 2, 3, 4]) {
+    const { pct, w } = linkLayout(n);
+    assert.ok(n * pct + (n - 1) <= 98 && n * pct + (n - 1) >= 94, `${n} buttons: ${pct}% each`);
+    assert.ok(Math.abs(w / pct - 300 / 23) < 0.05, `${n} buttons: ${w} wide at ${pct}%`);
+  }
+  assert.deepEqual(linkLayout(4), { pct: 23, w: 300 });
+  assert.deepEqual(linkLayout(3), { pct: 32, w: 417 });
+  const svg = await linkCard({ link: { label: 'LinkedIn', url: 'https://example.com', icon: 'linkedin' }, p: PALETTE.dark, w: 417 });
+  assert.match(svg, /^<svg [^>]*width="417" height="84"/);
+  assert.ok(textChars(svg).includes('LinkedIn'));
 });
